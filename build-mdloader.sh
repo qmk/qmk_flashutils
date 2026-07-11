@@ -25,7 +25,7 @@ for triple in "${triples[@]}"; do
     if [ -n "$(fn_os_arch_fromtriplet $triple | grep windows)" ]; then
         OS=Windows_NT
         CFLAGS="-Os -static"
-        LDFLAGS="-static"
+        LDFLAGS="-static $(fn_windows_manifest_object "$triple" "$build_dir")"
     elif [ -n "$(fn_os_arch_fromtriplet $triple | grep macos)" ]; then
         unset OS
         CFLAGS="-Os"

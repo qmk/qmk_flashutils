@@ -34,7 +34,7 @@ for triple in "${triples[@]}"; do
         OS=WINDOWS
         unset SDK
         CFLAGS="-static $CFLAGS"
-        LDFLAGS="-static $LDFLAGS"
+        LDFLAGS="-static $LDFLAGS $(fn_windows_manifest_object "$triple" "$build_dir")"
     elif [ -n "$(fn_os_arch_fromtriplet $triple | grep macos)" ]; then
         OS=MACOSX
         SDK=/sdk

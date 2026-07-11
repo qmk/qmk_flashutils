@@ -31,7 +31,7 @@ for triple in "${triples[@]}"; do
         echo "SDK_VERSION=$SDK_VERSION"
     elif [ -n "$(fn_os_arch_fromtriplet $triple | grep windows)" ]; then
         CFLAGS="$CFLAGS -static"
-        LDFLAGS="$LDFLAGS -static -pthread"
+        LDFLAGS="$LDFLAGS -static -pthread $(fn_windows_manifest_object "$triple" "$build_dir")"
     else
         CFLAGS="$CFLAGS -static"
         LDFLAGS="$LDFLAGS -static -pthread"

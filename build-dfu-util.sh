@@ -43,6 +43,10 @@ for triple in "${triples[@]}"; do
         echo "SDK_VERSION=$SDK_VERSION"
     fi
 
+    if [ -n "$(fn_os_arch_fromtriplet $triple | grep windows)" ]; then
+        LDFLAGS="$LDFLAGS $(fn_windows_manifest_object "$triple" "$build_dir")"
+    fi
+
     rcmd "$source_dir/configure" \
         --prefix="$xroot_dir" \
         --host=$triple \

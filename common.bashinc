@@ -134,6 +134,16 @@ function fn_os_arch() {
     echo $(fn_os ${1:-})$(fn_arch ${2:-})
 }
 
+# Compiles the shared Windows manifest for the given cross-compile triple and
+# echoes the resulting object path, for inclusion in LDFLAGS when linking exes.
+function fn_windows_manifest_object() {
+    local triple="$1"
+    local build_dir="$2"
+    local manifest_obj="$build_dir/manifest.o"
+    "${triple}-windres" -I "$script_dir/support/windows-common" "$script_dir/support/windows-common/manifest.rc" -O coff -o "$manifest_obj" >&2
+    echo "$manifest_obj"
+}
+
 function fn_os_arch_fromtriplet() {
     local input_var=${1:-}
 
