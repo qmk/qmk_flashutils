@@ -10,6 +10,7 @@ Currently provides:
 * `dfu-util`
 * `hid_bootloader_cli`
 * `mdloader`
+* `picotool`
 * `teensy_loader_cli`
 * `wb32-dfu-updater_cli`
 
